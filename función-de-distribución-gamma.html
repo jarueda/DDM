@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Capítulo 4 Función de Distribución Gamma | Modelos de Probabilidad para Estadígrafos</title>
+<meta name="author" content="J.A. Rueda-Restrepo">
+<meta name="description" content="Esta familia de funciones de Densidad no corresponde propiamente a una distribución derivada del muestreo, pero en ella se encuentran varias distribuciones importantes para nuestro trabajo de...">
+<meta name="generator" content="bookdown 0.46 with bs4_book()">
+<meta property="og:title" content="Capítulo 4 Función de Distribución Gamma | Modelos de Probabilidad para Estadígrafos">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Esta familia de funciones de Densidad no corresponde propiamente a una distribución derivada del muestreo, pero en ella se encuentran varias distribuciones importantes para nuestro trabajo de...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Capítulo 4 Función de Distribución Gamma | Modelos de Probabilidad para Estadígrafos">
+<meta name="twitter:description" content="Esta familia de funciones de Densidad no corresponde propiamente a una distribución derivada del muestreo, pero en ella se encuentran varias distribuciones importantes para nuestro trabajo de...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.10.0/transition.js"></script><script src="libs/bs3compat-0.10.0/tabs.js"></script><script src="libs/bs3compat-0.10.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Modelos de Probabilidad para Estadígrafos</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Distribuciones Derivadas del Muestreo</a></li>
+<li><a class="" href="distribuci%C3%B3n-de-la-media.html"><span class="header-section-number">2</span> Distribución de la Media</a></li>
+<li><a class="" href="distribuci%C3%B3n-de-la-diferencia-de-medias-i.html"><span class="header-section-number">3</span> Distribución de la Diferencia de Medias I</a></li>
+<li><a class="active" href="funci%C3%B3n-de-distribuci%C3%B3n-gamma.html"><span class="header-section-number">4</span> Función de Distribución Gamma</a></li>
+<li><a class="" href="distribuci%C3%B3n-de-la-diferencia-de-medias-ii.html"><span class="header-section-number">5</span> Distribución de la Diferencia de Medias II</a></li>
+<li><a class="" href="varianzas.html"><span class="header-section-number">6</span> Varianzas</a></li>
+<li><a class="" href="proporci%C3%B3n-binomial.html"><span class="header-section-number">7</span> Proporción Binomial</a></li>
+<li><a class="" href="referencias.html"><span class="header-section-number">8</span> Referencias</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/jarueda">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="función-de-distribución-gamma" class="section level1" number="4">
+<h1>
+<span class="header-section-number">Capítulo 4</span> Función de Distribución Gamma<a class="anchor" aria-label="anchor" href="#funci%C3%B3n-de-distribuci%C3%B3n-gamma"><i class="fas fa-link"></i></a>
+</h1>
+<p>Esta <em>familia de funciones de Densidad</em> no corresponde propiamente a una distribución derivada del muestreo, pero en ella se encuentran varias distribuciones importantes para nuestro trabajo de Inferencia Estadística.</p>
+<div id="definition" class="section level2" number="4.1">
+<h2>
+<span class="header-section-number">4.1</span> Definition<a class="anchor" aria-label="anchor" href="#definition"><i class="fas fa-link"></i></a>
+</h2>
+<p>La variable aleatoria continua <span class="math inline">\(X\)</span> tiene función de distribución Gamma, con parámetros <span class="math inline">\(\alpha\)</span> y <span class="math inline">\(\beta\)</span> si su función de densidad está dada por:</p>
+<p><span class="math display">\[f(x;\alpha,\beta)=\frac{1}{\beta^\alpha \Gamma(\alpha)}  X^{\alpha-1} e^{-\frac{x}{\beta}} \\ \text{Para} \; x&gt;0 ,\alpha&gt;0,\beta&gt;0\]</span></p>
+<div class="inline-figure"><img src="Distr-Gamma.png" style="width:90.0%"></div>
+<p>Siendo <span class="math inline">\(\Gamma(\alpha)\)</span> <em>La función Gamma</em> (que no es una función de probabilidad!) definida por:</p>
+<p><span class="math display">\[\Gamma(\alpha)=\int_0^\infty X^{1-\alpha} e^{-x} dx, \\  \text{Para} x&gt;0 ,\alpha&gt;0\]</span></p>
+<p></p>
+<p>Si <span class="math inline">\(X\)</span> es una v.a. que tiene f.d.p Gamma, entonces su valor esperado y su varianza están dadas por:</p>
+<p><span class="math display">\[E(x)=\alpha \cdot \beta \]</span>
+<span class="math display">\[Var(x)=\alpha \cdot \beta^2\]</span></p>
+<p>La familia de funciones Gamma es muy versátil. En función de sus parámetros, puede asumir diversas formas y con esto, permite su empleo en la modelación de una gran variedad de fenómenos.</p>
+</div>
+<div id="función-de-distribución-exponencial" class="section level2" number="4.2">
+<h2>
+<span class="header-section-number">4.2</span> Función de distribución Exponencial<a class="anchor" aria-label="anchor" href="#funci%C3%B3n-de-distribuci%C3%B3n-exponencial"><i class="fas fa-link"></i></a>
+</h2>
+<p>Si <span class="math inline">\(\alpha=1\)</span>, la función recibe el nombre de <em>Función de distribución Exponencial</em> y es usada para modelar tiempos de falla, tiempos de espera y en general, v.a. relacionadas con estudios de Confiabilidad.</p>
+<hr>
+</div>
+<div id="función-de-distribución-ji-cuadrado" class="section level2" number="4.3">
+<h2>
+<span class="header-section-number">4.3</span> Función de distribución Ji-Cuadrado<a class="anchor" aria-label="anchor" href="#funci%C3%B3n-de-distribuci%C3%B3n-ji-cuadrado"><i class="fas fa-link"></i></a>
+</h2>
+<p>Si <span class="math inline">\(\alpha=v/2\)</span> y <span class="math inline">\(\beta=2\)</span>, con <span class="math inline">\(v\)</span>: un entero positivo, la función recibe el nombre de <em>Función de distribución Ji-Cuadrado</em>, <span class="math inline">\(\chi^2\)</span>. El parámetro de la distribución, <span class="math inline">\(v\)</span> es un entero positivo que se denomina grados de libertad.</p>
+<p>La función de distribución tiene forma sesgada y, en la medida en que el parámetro, <span class="math inline">\(v\)</span>, tiende a infinito, la distribución tiende a la normal.</p>
+<div class="inline-figure"><img src="Distr-chi.png" style="width:90.0%"></div>
+<p>La función Ji-Cuadrado, <span class="math inline">\(\chi^2\)</span> juega un rol importante en la realización de Inferencias para el estadígrafo varianza muestral, <span class="math inline">\(S^2\)</span>.</p>
+<p>Si X tiene distribución Ji-Cuadrado <span class="math inline">\(X \sim \chi_v^2\)</span>, entonces
+<span class="math display">\[E(X) = v \\ \text{}\]</span>
+<em>En la práctica,</em> la distribución <span class="math inline">\(\chi^2\)</span> se presenta bajo la siguientes condiciones</p>
+<p>Si se tiene una variable aleatoria normal estándar, <span class="math inline">\(Z\sim \eta(0; 1)\)</span>, entonces cuando se hace <span class="math inline">\(Z^2\)</span>, esta nueva variable tendrá una distribución Ji-Cuadrado, con <span class="math inline">\(v = 1\)</span> g.l.</p>
+<hr>
+<p>Más aún, si se tienen <span class="math inline">\(Z_1, Z_2,…Z_k\)</span> variables aleatorias <span class="math inline">\(iid  \;Z_i \sim \eta(0; 1)\)</span>, entonces la suma de tales variables tendrá distribución Ji-Cuadrado con <span class="math inline">\(k\)</span> g.l.</p>
+<p><span class="math display">\[\sum_{i=1}^k Z_i^2 \sim \chi_k^2\]</span></p>
+<p><em>Uso de Tablas</em> para estimar probabilidades en la distribución Ji-Cuadrado</p>
+<p>En las aplicaciones relacionadas con la distribución se predetermina una probabilidad <span class="math inline">\(\alpha\)</span>. Si se define:</p>
+<p><span class="math display">\[S_x (x)=P(X&gt;x)=\alpha\]</span>
+Como la función de Sobrevivencia de la función de distribución
+<span class="math display">\[S_x (x)=1-F(x)=\alpha\]</span></p>
+</div>
+<div id="distribución-t-student" class="section level2" number="4.4">
+<h2>
+<span class="header-section-number">4.4</span> Distribución <span class="math inline">\(t-Student\)</span><a class="anchor" aria-label="anchor" href="#distribuci%C3%B3n-t-student"><i class="fas fa-link"></i></a>
+</h2>
+<p>La distribución T de Student fue introducida por William Sealy Gosset bajo el seudónimo “Student” en 1908. Esta distribución surge en contextos donde se trabaja con muestras pequeñas y la varianza poblacional no es conocida.</p>
+<div id="definition-1" class="section level3" number="4.4.1">
+<h3>
+<span class="header-section-number">4.4.1</span> Definition<a class="anchor" aria-label="anchor" href="#definition-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>Si X es una v.a. que tiene como función de distribución</p>
+<p><span class="math display">\[
+f(x; \nu) = \frac{\Gamma\left(\frac{\nu + 1}{2}\right)}{\sqrt{\nu \pi} \Gamma\left(\frac{\nu}{2}\right)} \left(1 + \frac{x^2}{\nu}\right)^{-\frac{\nu + 1}{2}}
+\]</span></p>
+<p>Con:</p>
+<p><span class="math inline">\(-\infty &lt; x &lt; \infty\)</span></p>
+<p><span class="math inline">\(\Gamma(\alpha)\)</span>: función Gamma,</p>
+<p><span class="math inline">\(\nu\)</span>: entero positivo llamado grados de libertad.</p>
+<p>Entonces decimos que X es una v.a. que tiene distribución t, <span class="math inline">\(\nu\)</span> grados de libertad. <span class="math inline">\(x \sim t_{\nu}\)</span></p>
+<p>Específicamente, la distribución de t se origina a partir del estadístico de prueba utilizado para estimar la media de una población normal:</p>
+<p>Sabiendo que <span class="math display">\[\frac{\bar{x} - \mu}{\frac{\sigma}{\sqrt{n}}}  \sim Z\]</span>
+¿Cuál es la distribución del estadístico que usa la el estimador muestral?</p>
+<p><span class="math display">\[\frac{\bar{x} - \mu}{\frac{s}{\sqrt{n}}}\]</span></p>
+<p><strong>Relación con la Distribución Normal</strong></p>
+<p>A medida que el número de grados de libertad <span class="math inline">\(\nu\)</span> aumenta, la distribución T de Student se aproxima a la distribución normal estándar. Esto se debe a que para muestras grandes, la estimación de la varianza poblacional <span class="math inline">\(\sigma^2\)</span> se vuelve más precisa, lo que reduce la diferencia entre la T de Student y la normal. Formalmente, se tiene que:</p>
+<p><span class="math display">\[
+\lim_{\nu \to \infty} t_{\nu} \sim \eta(0,1)
+\]</span></p>
+<p>Esto implica que, para grandes muestras, el estadístico T sigue aproximadamente una distribución normal estándar.</p>
+<p>La distribución T de Student también está relacionada con la distribución chi-cuadrado <span class="math inline">\(\chi^2\)</span>. Si <span class="math inline">\(Z\)</span> es una variable aleatoria que sigue una distribución normal estándar <span class="math inline">\(Z \sim N(0, 1)\)</span> y <span class="math inline">\(V\)</span> es una variable que sigue una distribución chi-cuadrado con <span class="math inline">\(\nu\)</span> grados de libertad <span class="math inline">\(V \sim \chi^2_{\nu}\)</span>, entonces la variable <span class="math inline">\(T\)</span> definida como:</p>
+<p><span class="math display">\[
+T = \frac{Z}{\sqrt{\frac{V}{\nu}}}
+\]</span></p>
+<p>sigue una distribución T de Student con $ $ grados de libertad.</p>
+<p><span class="math display">\[T =\frac{  \frac{\bar{x} - \mu}{\frac{\sigma}{\sqrt{n}}}}{\sqrt{\frac{  \frac{(n-1) \cdot S^2}{\sigma^2}}{n-1}}} \]</span>
+<span class="math display">\[T=\frac{\frac{\bar{x} - \mu}{\frac{\sigma}{\sqrt{n}}}}{\sqrt{\frac{S^2}{\sigma^2}}} \]</span>
+<span class="math display">\[T= \frac{\bar{x} - \mu}{\frac{S}{\sqrt n}} \sim t_{n-1}\]</span></p>
+<p><em>Teorema</em></p>
+<p>Sea X una m.a. tomada de una población normal <span class="math inline">\(\sim \eta (\mu; \sigma^2)\)</span> y sean <span class="math inline">\(S^2\)</span> y <span class="math inline">\(\bar x\)</span> la varianza y la media muestral, respectivamente. Entonces la v.a.
+<span class="math display">\[\frac{\bar x - \mu}{\frac{S}{\sqrt{n}}} \sim t_{n-1}\]</span>
+Tine distribución t con <span class="math inline">\(n-1\)</span> g.l.</p>
+</div>
+</div>
+<div id="distribución-de-probabilidades-f-de-snedecor" class="section level2" number="4.5">
+<h2>
+<span class="header-section-number">4.5</span> Distribución de probabilidades <span class="math inline">\(F\)</span> de Snedecor<a class="anchor" aria-label="anchor" href="#distribuci%C3%B3n-de-probabilidades-f-de-snedecor"><i class="fas fa-link"></i></a>
+</h2>
+<div id="definición" class="section level3" number="4.5.1">
+<h3>
+<span class="header-section-number">4.5.1</span> Definición<a class="anchor" aria-label="anchor" href="#definici%C3%B3n"><i class="fas fa-link"></i></a>
+</h3>
+<p>Si <span class="math inline">\(X\)</span> es una v.a. que tiene como función de distribución dada por :</p>
+<p><span class="math display">\[ f(x | m ,n)=\frac{\Gamma(\frac{m+n}{2})}{\Gamma(\frac{m}{2})\Gamma(\frac{n}{2})} \left ( \frac{m}{n}  \right )^{\frac{m}{2}} \frac{x^{\frac{m}{2}-1}}{\left [ 1+ x\frac{m}{n} \right]^{\frac{m+n}{2}}}\]</span></p>
+<p>Para <span class="math inline">\(0 &lt; x &lt; \infty\)</span> y,</p>
+<p><span class="math inline">\(m:\)</span> un entero positivo (grados de libertad del numerador)</p>
+<p><span class="math inline">\(n:\)</span> un entero positivo (grados de libertad del denominador)</p>
+<p>Entonces decimos que <span class="math inline">\(x\)</span> tiene distribución <span class="math inline">\(F_{m; n}\)</span></p>
+<p><em>Teorema</em></p>
+<p>Sean <span class="math inline">\(\chi_{(m)}^2\)</span> y <span class="math inline">\(\chi_{(n)}^2\)</span> dos v.a. independientes, distribuídas <span class="math inline">\(\chi_\nu^2\)</span>, cada una con grados de libertad <span class="math inline">\(m\)</span> y <span class="math inline">\(n\)</span> respectivamente.</p>
+<p>Entonces, la v.a.</p>
+<p><span class="math display">\[ F=\frac{\frac{\chi_m^2}{m}}{\frac{\chi_n^2}{n}} \sim F_{(m, n)}\]</span>
+tiene distribución F, con <span class="math inline">\(\nu_1=m\)</span> y <span class="math inline">\(\nu_2=n\)</span></p>
+<p><em>Nota 1</em></p>
+<p>Si la v.a. <span class="math inline">\(t=\frac{Z}{\sqrt{\frac{\chi_\nu^2}{\nu}}}\)</span> entonces,</p>
+<p><span class="math display">\[ t^2=\frac{Z^2}{\frac{\chi_\nu^2}{\nu}}=\frac{\frac{\chi_{\nu=1}^2}{1}}{\frac{\chi_{\nu}^2}{\nu}}\]</span></p>
+<p><span class="math display">\[t^2 \sim f_{(1; \nu)}\]</span></p>
+<p><em>Nota 2</em></p>
+<p>Sea <span class="math display">\[F=\frac{\frac{\chi_m}{m}}{\frac{\chi_n}{n}} \sim f_{m, n}\]</span></p>
+<p>Entonces,</p>
+<p><span class="math display">\[ F^*=\frac{\frac{\chi_n}{n}}{\frac{\chi_m}{m}} \sim f_{n, m}\]</span></p>
+<p>Si <span class="math inline">\(Y \sim f_{(m, n)}\)</span> encontrar el valor de <span class="math inline">\(Y\)</span> tal que:</p>
+<p><span class="math inline">\(P(F &gt; Y)=0.95\)</span></p>
+<p>Si <span class="math inline">\(P(F &gt; Y)=0.95 \Longrightarrow  P(F &lt; Y)=0.05\)</span></p>
+<p><span class="math inline">\(P(F &lt; Y)=0.05\)</span></p>
+<p><span class="math inline">\(P(\frac{F}{FY} &lt; \frac{Y}{FY})=0.05\)</span></p>
+<p><span class="math inline">\(P(\frac{1}{Y} &lt; \frac{1}{F})=0.05\)</span></p>
+<p><span class="math inline">\(P(\frac{1}{Y} &lt; F^* )=0.05\)</span></p>
+<p><span class="math inline">\(P(F^* &gt;\frac{1}{Y} )=0.05\)</span></p>
+<p><span class="math inline">\(P(F^* &lt; \frac{1}{Y})=0.95\)</span></p>
+<p>En general, para la función <span class="math inline">\(f\)</span> se tiene que:</p>
+<p><span class="math display">\[
+f_{1-\alpha (m; n)}=\frac{1}{f_{\alpha (n; m)}}
+\]</span></p>
+
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="distribuci%C3%B3n-de-la-diferencia-de-medias-i.html"><span class="header-section-number">3</span> Distribución de la Diferencia de Medias I</a></div>
+<div class="next"><a href="distribuci%C3%B3n-de-la-diferencia-de-medias-ii.html"><span class="header-section-number">5</span> Distribución de la Diferencia de Medias II</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#funci%C3%B3n-de-distribuci%C3%B3n-gamma"><span class="header-section-number">4</span> Función de Distribución Gamma</a></li>
+<li><a class="nav-link" href="#definition"><span class="header-section-number">4.1</span> Definition</a></li>
+<li><a class="nav-link" href="#funci%C3%B3n-de-distribuci%C3%B3n-exponencial"><span class="header-section-number">4.2</span> Función de distribución Exponencial</a></li>
+<li><a class="nav-link" href="#funci%C3%B3n-de-distribuci%C3%B3n-ji-cuadrado"><span class="header-section-number">4.3</span> Función de distribución Ji-Cuadrado</a></li>
+<li>
+<a class="nav-link" href="#distribuci%C3%B3n-t-student"><span class="header-section-number">4.4</span> Distribución \(t-Student\)</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#definition-1"><span class="header-section-number">4.4.1</span> Definition</a></li></ul>
+</li>
+<li>
+<a class="nav-link" href="#distribuci%C3%B3n-de-probabilidades-f-de-snedecor"><span class="header-section-number">4.5</span> Distribución de probabilidades \(F\) de Snedecor</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#definici%C3%B3n"><span class="header-section-number">4.5.1</span> Definición</a></li></ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/jarueda/blob/master/04Gamma.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/jarueda/edit/master/04Gamma.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Modelos de Probabilidad para Estadígrafos</strong>" was written by J.A. Rueda-Restrepo. It was last built on 2026-05-24.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>
